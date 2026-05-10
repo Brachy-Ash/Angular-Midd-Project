@@ -1,0 +1,54 @@
+<form [formGroup]="form" (ngSubmit)="onSubmitUser()">
+  
+    <div formArrayName="categories">
+  <h3>Select Categories:</h3>
+  @for (category of categoriesList; track $index) {
+    <label>
+      <input type="checkbox" [formControlName]="$index" />
+      {{ category }}
+    </label>
+  }
+</div>
+
+  <div formGroupName="names">
+    <p>
+      <label for="first-name">First Name</label>
+      <input type="text" id="first-name" formControlName="firstName" />
+      @if (form.get('names.firstName')?.invalid && form.get('names.firstName')?.touched) {
+        <span class="error">נא להזין שם פרטי (עד 18 תווים)</span>
+      }
+    </p>
+    <p>
+      <label for="last-name">Last Name</label>
+      <input type="text" id="last-name" formControlName="lastName" />
+      @if (form.get('names.lastName')?.invalid && form.get('names.lastName')?.touched) {
+        <span class="error">נא להזין שם משפחה (עד 18 תווים)</span>
+      }
+    </p>
+  </div>
+
+  <p>
+    <label for="email">Email</label>
+    <input type="email" id="email" formControlName="email" />
+  </p>
+
+  <div formGroupName="passwords">
+    <p>
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" />
+    </p>
+    <p>
+      <label for="confirm-password">Confirm Password</label>
+      <input type="password" id="confirm-password" formControlName="confirmPassword" />
+    </p>
+  </div>
+
+  @if (form.get('passwords')?.hasError('passwordMismatch') && form.get('passwords.confirmPassword')?.touched) {
+    <p class="error">הסיסמאות אינן תואמות!</p>
+  }
+
+  <div class="actions">
+    <button type="button" (click)="onCancel()">Cancel</button>
+    <button type="submit" [disabled]="form.invalid">Create User</button>
+  </div>
+</form>

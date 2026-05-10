@@ -1,0 +1,31 @@
+<!-- אנחנו צריכים להעביר לרכיב הרשימה את המערך, ולהאזין לאירוע הבחירה. -->
+
+<app-header></app-header>
+<main>
+  <header>
+    <button (click)="onStartAddUser()">
+      ➕ Add User
+    </button>
+  </header>
+
+  @if (isAddingUser) {
+  <app-new-user (close)="onCloseAddUser()" (add)="onAddUser($event)">
+  </app-new-user>
+  }
+  <ul id="users">
+    @for (user of users; track user.id) {
+    <li>
+      <app-user [user]="user" [selected]="user.id === selectedUserId" (select)="onSelectUser($event)">
+      </app-user>
+    </li>
+    }
+  </ul>
+
+
+  @if (selectedUser) {
+  <app-tasks-list [userId]="selectedUser.id" [name]="selectedUser.name"> </app-tasks-list>
+  } @else {
+  <p id="fallback">Please select a user to view his tasks</p>}
+
+</main>
+<router-outlet></router-outlet>

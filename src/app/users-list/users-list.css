@@ -1,0 +1,13 @@
+button.selected {
+  border: 2px solid #c89696;
+  background-color: #d8bec8;
+  transform: scale(1.05);
+}
+.logo {
+  width: 100px;
+}
+
+.preview {
+  width: 150px;
+  max-width: 150px;
+}

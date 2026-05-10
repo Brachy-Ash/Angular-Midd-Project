@@ -1,0 +1,43 @@
+/* מיקום */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/* הכפתור */
+.actions button {
+  background-color: #6c9a8b; 
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.actions button:hover {
+  background-color: #5a8577;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* לחיצה */
+.actions button:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* פוקוס */
+.actions button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 154, 139, 0.4);
+}

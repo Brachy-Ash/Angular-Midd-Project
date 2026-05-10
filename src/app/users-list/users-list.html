@@ -1,0 +1,11 @@
+<ul class="users-list">
+    <li *ngFor="let user of users">
+        <button (click)="selectUser(user.id)">
+<app-user 
+  [user]="user" 
+  [selected]="user.id === selectUser" 
+  (select)="selectUser($event)">
+</app-user>        </button>
+    </li>
+</ul>
+<p>users-list works!</p>
